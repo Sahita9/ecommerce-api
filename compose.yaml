@@ -1,0 +1,31 @@
+services:
+  mongodb:
+    image: mongo:8
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: bash -c "rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0"
+    ports:
+      - "3000:3000"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/ecommerce_development
+      MONGODB_TEST_URI: mongodb://mongodb:27017/ecommerce_test
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    volumes:
+      - .:/app
+
+volumes:
+  mongo_data:

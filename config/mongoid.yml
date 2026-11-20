@@ -1,0 +1,9 @@
+development:
+  clients:
+    default:
+      uri: <%= ENV.fetch("MONGODB_URI", "mongodb://localhost:27017/ecommerce_development") %>
+
+test:
+  clients:
+    default:
+      uri: <%= ENV.fetch("MONGODB_TEST_URI", "mongodb://localhost:27017/ecommerce_test") %>
