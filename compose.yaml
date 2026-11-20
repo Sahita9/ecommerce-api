@@ -15,7 +15,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.dev
-    command: bash -c "rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0"
+    command: >
+      bash -c "rm -f tmp/pids/server.pid &&
+               bin/rails db:mongoid:create_indexes &&
+               bin/rails db:seed &&
+               bin/rails server -b 0.0.0.0"
     ports:
       - "3000:3000"
     environment:
