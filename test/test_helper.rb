@@ -4,9 +4,22 @@ require "rails/test_help"
 
 module ActiveSupport
   class TestCase
-    # Run tests in parallel with specified workers
-    parallelize(workers: :number_of_processors)
+    # Mongoid has no transactional fixtures, so wipe the test database
+    # before each test to keep tests independent.
+    setup do
+      Mongoid.purge!
+    end
 
-    # Add more helper methods to be used by all tests here...
+    # Creates a valid product; override any attribute per test.
+    def create_product(**attrs)
+      Product.create!({
+        name: "Test Product",
+        category: "wine",
+        description: "A test product",
+        price_cents: 1000,
+        inventory_count: 10,
+        active: true
+      }.merge(attrs))
+    end
   end
 end
