@@ -29,7 +29,7 @@ Health check: `curl http://localhost:3000/up`
 
 To run in the background instead, use `docker compose up -d --build`, and stop everything with `docker compose down`.
 
-<img width="2720" height="2120" alt="ecommerce_api_request_flow" src="https://github.com/user-attachments/assets/4578e89f-02f0-419a-91af-09b29b3974cf" />
+<img width="1720" height="1160" alt="ecommerce_api_request_flow_green" src="https://github.com/user-attachments/assets/df7002cb-2777-475c-a738-1ad7c7c189b7" />
 
 ## API endpoints
 
